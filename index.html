@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BMI Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Gill Sans', Calibri, sans-serif;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: cadetblue;
+        }
+
+        .box {
+            width: 500px;
+            background: rgb(173, 168, 168);
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 2px 2px 20px 5px black;
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: bold;
+            padding: 30px 0;
+        }
+
+        .content {
+            padding: 0 30px;
+        }
+
+        .input,
+        .inputH,
+        .inputW,
+        .gender {
+            background: whitesmoke;
+            box-shadow: 0 0 95px -30px black;
+            border-radius: 12px;
+            padding: 20px 0;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        input[type="number"],
+        input[type="text"] {
+            border: none;
+            border-bottom: 1px solid blue;
+            width: 100px;
+            text-align: center;
+            font-size: 20px;
+            outline: none;
+        }
+
+        .gender {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            background: white;
+        }
+
+        .gender label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        button.calculate {
+            cursor: pointer;
+            color: white;
+            background-color: blue;
+            font-size: 16px;
+            border-radius: 7px;
+            padding: 12px 20px;
+            border: none;
+            transition: background 0.5s;
+        }
+
+        button.calculate:hover {
+            background: cornflowerblue;
+        }
+
+        .result {
+            padding: 10px 20px;
+        }
+
+        #result {
+            font-size: 36px;
+            font-weight: 900;
+            color: cornflowerblue;
+            background: white;
+            display: inline-block;
+            padding: 7px 20px;
+            border-radius: 55px;
+            margin-bottom: 15px;
+        }
+
+        .comment {
+            display: none;
+            border: dashed 1px;
+            border-radius: 7px;
+            padding: 5px;
+            font-weight: 600;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        .modal-content {
+            background: #fefefe;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 300px;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <h1>BMI Calculator</h1>
+        <div class="content">
+            <div class="input">
+                <label for="age">Age</label>
+                <input type="number" id="age" placeholder="Age" required>
+            </div>
+            <div class="gender">
+                <label><input type="radio" id="male" name="gender" value="male"> Male</label>
+                <label><input type="radio" id="female" name="gender" value="female"> Female</label>
+            </div>
+            <div class="inputH">
+                <label for="height">Height (cm)</label>
+                <input type="number" id="height" placeholder="cm" required>
+            </div>
+            <div class="inputW">
+                <label for="weight">Weight (kg)</label>
+                <input type="number" id="weight" placeholder="kg" required>
+            </div>
+            <button class="calculate" onclick="calculate()">Calculate BMI</button>
+        </div>
+        <div class="result">
+            <p>Your BMI is:</p>
+            <div id="result">00.00</div>
+            <p class="comment"></p>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="Mymodal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <p id="modalText"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
